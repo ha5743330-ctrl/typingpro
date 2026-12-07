@@ -1,11 +1,17 @@
 import Link from "next/link";
 import { sql } from "@/lib/db";
+import PracticeDashboard from "@/components/PracticeDashboard";
 
 export const dynamic = "force-dynamic";
+export const metadata = { alternates: { canonical: "/" } };
 
 export default async function Home() {
-  const [c] = await sql`select (select count(*) from typingpro.users)::int as users, (select count(*) from typingpro.results)::int as tests`.catch(() => [{ users: 0, tests: 0 }]);
-  const { users, tests } = c;
+  let communityStats = null;
+  try {
+    [communityStats] = await sql`select (select count(*) from typingpro.users)::int as users, (select count(*) from typingpro.results)::int as tests`;
+  } catch (error) {
+    console.error("Could not load community statistics for the home page.", error);
+  }
   return (
     <>
       <section className="band top">
@@ -19,12 +25,16 @@ export default async function Home() {
             <Link className="btn" href="/test">Start a 5-minute test</Link>
             <Link className="btn ghost" href="/signup">Create free account</Link>
           </div>
-          <div className="meters" style={{ maxWidth: 520, gridTemplateColumns: "repeat(2,minmax(0,1fr))" }}>
-            <div className="m"><b>{users}</b><span>Registered typists</span></div>
-            <div className="m"><b>{tests}</b><span>Tests taken</span></div>
-          </div>
+          {communityStats ? (
+            <div className="meters" style={{ maxWidth: 520, gridTemplateColumns: "repeat(2,minmax(0,1fr))" }}>
+              <div className="m"><b>{communityStats.users}</b><span>Registered typists</span></div>
+              <div className="m"><b>{communityStats.tests}</b><span>Tests taken</span></div>
+            </div>
+          ) : <p className="note" role="status">Community statistics are temporarily unavailable.</p>}
         </div>
       </section>
+
+      <PracticeDashboard />
 
       <section className="band">
         <div className="wrap">

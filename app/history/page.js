@@ -4,7 +4,7 @@ import { requireUser } from "@/lib/auth";
 import { LEVELS } from "@/lib/typing";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "My progress" };
+export const metadata = { title: "My progress", robots: { index: false, follow: false } };
 
 const levelName = Object.fromEntries(LEVELS.map((l) => [l.id, l.label.split(" (")[0]]));
 const fmtDate = (d) => new Intl.DateTimeFormat("en-PK", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Karachi" }).format(d);

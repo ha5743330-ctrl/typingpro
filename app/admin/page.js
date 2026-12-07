@@ -3,7 +3,7 @@ import { requireAdmin } from "@/lib/auth";
 import AdminPanel from "@/components/AdminPanel";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Admin" };
+export const metadata = { title: "Admin", robots: { index: false, follow: false } };
 
 export default async function Admin() {
   const me = await requireAdmin();

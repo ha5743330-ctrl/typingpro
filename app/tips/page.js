@@ -1,6 +1,10 @@
 import Link from "next/link";
 
-export const metadata = { title: "Typing tips and lessons" };
+export const metadata = {
+  title: "Typing tips and lessons",
+  description: "Practical typing lessons and a four-week practice plan for accuracy, speed, difficult words, punctuation and numbers.",
+  alternates: { canonical: "/tips" },
+};
 
 const LESSONS = [
   {

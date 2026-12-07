@@ -15,6 +15,10 @@ No Prisma: nothing extra is downloaded during `npm install`, and there are no mi
 - **Login + history:** every result saved, progress chart, averages
 - **Leaderboard:** best net WPM per user by test length, all time / 30 days / 7 days, only results with 90%+ accuracy
 - **Admin panel:** add/edit/hide/delete passages, read contact messages, make admins, clear a cheater's results, delete users
+- **Daily challenge:** a consistent one-minute mixed-level test each UTC day, with a browser-local completion streak
+- **Practice goals:** choose a daily minutes target and track completed test time in this browser
+- **Theme:** system-aware light/dark mode with a saved manual choice
+- **Indexing:** sitemap and robots routes, public-page metadata, and noindex account/admin pages
 
 ## Setup
 
@@ -24,6 +28,7 @@ No Prisma: nothing extra is downloaded during `npm install`, and there are no mi
    - `DATABASE_URL`: Supabase → **Connect** → **Transaction pooler** (port 6543), with your database password in place of `[YOUR-PASSWORD]`
    - `AUTH_SECRET`: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`
    - `ADMIN_EMAIL`: your email
+   - `NEXT_PUBLIC_SITE_URL`: your production site's origin (for example `https://typingpro.example.com`); this is used for sitemap and metadata URLs
 3. **Run:**
    ```bash
    npm install
@@ -31,11 +36,13 @@ No Prisma: nothing extra is downloaded during `npm install`, and there are no mi
    ```
 4. Open http://localhost:3000 → **Sign up** with your `ADMIN_EMAIL`. That account is admin automatically.
 
+Run the focused unit tests with `npm test` and validate the production bundle with `npm run build`.
+
 ## Deploy on Vercel
 
 1. Push to GitHub (`.env` is git-ignored).
 2. Vercel → **Add New → Project** → import the repo.
-3. Environment Variables: `DATABASE_URL`, `AUTH_SECRET`, `ADMIN_EMAIL` (same values as `.env`).
+3. Environment Variables: `DATABASE_URL`, `AUTH_SECRET`, `ADMIN_EMAIL`, and `NEXT_PUBLIC_SITE_URL` set to the canonical production origin.
 4. **Deploy**. Later changes: `git push` and Vercel redeploys.
 
 ## Project structure

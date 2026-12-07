@@ -1,6 +1,10 @@
 import Link from "next/link";
 
-export const metadata = { title: "About" };
+export const metadata = {
+  title: "About",
+  description: "Learn how TypingPro prepares data-entry candidates for difficult words, punctuation, numbers and realistic typing tests.",
+  alternates: { canonical: "/about" },
+};
 
 export default function About() {
   return (

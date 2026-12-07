@@ -3,13 +3,28 @@ import Link from "next/link";
 import { Outfit, Inter } from "next/font/google";
 import { getSession } from "@/lib/auth";
 import LogoutButton from "@/components/LogoutButton";
+import ThemeToggle from "@/components/ThemeToggle";
+import { getSiteUrl } from "@/lib/site";
 
 const head = Outfit({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-head" });
 const body = Inter({ subsets: ["latin"], variable: "--font-body" });
 
 export const metadata = {
+  metadataBase: getSiteUrl(),
+  applicationName: "TypingPro",
   title: { default: "TypingPro: hard typing tests for data entry jobs", template: "%s | TypingPro" },
   description: "Practise hard typing tests with difficult words, signs, numbers and CNICs, scored like TypingMaster. Track your progress and compete on the leaderboard.",
+  openGraph: {
+    type: "website",
+    siteName: "TypingPro",
+    title: "TypingPro: hard typing tests for data entry jobs",
+    description: "Practise realistic typing tests, track your progress and build a daily typing habit.",
+  },
+  twitter: {
+    card: "summary",
+    title: "TypingPro: hard typing tests for data entry jobs",
+    description: "Practise realistic typing tests, track your progress and build a daily typing habit.",
+  },
 };
 
 export default async function RootLayout({ children }) {
@@ -17,10 +32,12 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="en" className={`${head.variable} ${body.variable}`}>
       <body>
-        <nav className="nav">
+        <a className="skip-link" href="#main-content">Skip to content</a>
+        <nav className="nav" aria-label="Main navigation">
           <div className="wrap">
             <Link href="/" className="brand">Typing<b>Pro</b></Link>
             <Link className="l" href="/test">Test</Link>
+            <Link className="l" href="/daily-challenge">Daily challenge</Link>
             <Link className="l" href="/leaderboard">Leaderboard</Link>
             <Link className="l" href="/tips">Tips</Link>
             <Link className="l" href="/about">About</Link>
@@ -37,9 +54,10 @@ export default async function RootLayout({ children }) {
                 <Link className="l" href="/signup"><b>Sign up</b></Link>
               </>
             )}
+            <ThemeToggle />
           </div>
         </nav>
-        <main>{children}</main>
+        <main id="main-content">{children}</main>
         <footer className="band foot">
           <div className="wrap">
             <span>© {new Date().getFullYear()} TypingPro</span>

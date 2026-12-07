@@ -1,6 +1,10 @@
 import ContactForm from "@/components/ContactForm";
 
-export const metadata = { title: "Contact" };
+export const metadata = {
+  title: "Contact",
+  description: "Contact TypingPro to report a problem, suggest a practice passage or ask a question.",
+  alternates: { canonical: "/contact" },
+};
 
 export default function Contact() {
   return (

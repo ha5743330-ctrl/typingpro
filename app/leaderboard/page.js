@@ -3,7 +3,11 @@ import { sql } from "@/lib/db";
 import { getSession } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Leaderboard" };
+export const metadata = {
+  title: "Typing leaderboard",
+  description: "Compare verified typing speeds and compete with typists across one-, three-, five- and ten-minute tests.",
+  alternates: { canonical: "/leaderboard" },
+};
 
 const DURS = [60, 180, 300, 600];
 const RANGES = { all: null, month: 30, week: 7 };
